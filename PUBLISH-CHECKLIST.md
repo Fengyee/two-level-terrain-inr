@@ -1,8 +1,10 @@
 # Publish checklist
 
-The page is built and committed locally. Nothing has been pushed, and no GitHub
-repository exists yet. Work through this list when the paper is ready to be
-shown.
+Published 2026-12-12 at https://fengyee.github.io/two-level-terrain-inr/
+(repository `Fengyee/two-level-terrain-inr`, Pages from `main`). Sections 2 to 4
+are done; the live page and every asset were checked. What remains is section 1:
+the arXiv button and BibTeX fields once the id is announced, then the venue and
+DOI once the paper is accepted.
 
 ## 1. Links to fill in
 
