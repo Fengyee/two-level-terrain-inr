@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Amortized Two-Level Implicit Neural Representations for Terrain Storage and Analysis</title>
+  <meta name="description" content="Under review at ACM TSAS. One forward pass turns a terrain tile into a file of a few kilobytes: its first part alone decodes into a smooth surface for analysis, and the whole file into the full reconstruction.">
+  <meta name="keywords" content="implicit neural representations, digital elevation models, amortized inference, terrain analysis, compression">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fengyee.github.io/two-level-terrain-inr/">
+  <meta property="og:title" content="Amortized Two-Level Implicit Neural Representations for Terrain Storage and Analysis">
+  <meta property="og:description" content="Under review at ACM TSAS. One forward pass turns a terrain tile into a file of a few kilobytes: its first part alone decodes into a smooth surface for analysis, and the whole file into the full reconstruction.">
+  <meta property="og:image" content="https://fengyee.github.io/two-level-terrain-inr/static/images/og_banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23235f92' d='M1 20 9 6l5 8 3-4 6 10z'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<!-- =========================== Hero =========================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title">
+        Amortized Two-Level Implicit Neural Representations for Terrain Storage and Analysis
+      </h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="mailto:hfengac@umd.edu">Haoan Feng</a>,</span>
+        <span class="author-block"><a href="mailto:xinxu629@umd.edu">Xin Xu</a>,</span>
+        <span class="author-block"><a href="mailto:deflo@umd.edu">Leila De Floriani</a></span>
+      </div>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">University of Maryland, College Park</span>
+      </div>
+      <div class="publication-authors publication-status">
+        <span class="author-block">Under review at ACM Transactions on Spatial Algorithms and Systems (TSAS). Will be available on arXiv soon.</span>
+      </div>
+      <!-- PUBLISH: arXiv / DOI / Code buttons go here; see PUBLISH-CHECKLIST.md -->
+      <p class="tldr">
+        One forward pass turns a terrain tile into a file of a few kilobytes.
+        Its first part alone decodes into a smooth surface for analysis,
+        and the whole file into the full reconstruction.
+      </p>
+      <p class="publication-provenance">
+        Earlier work:
+        <a href="https://fengyee.github.io/huvr_siren/" target="_blank" rel="noopener">Rethinking Amortized Neural Representations for High-Resolution Terrain Elevation Data</a>
+        (ACM SIGSPATIAL 2026)
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== Teaser =========================== -->
+<section class="section show" id="teaser" style="padding-top:0.5rem">
+  <div class="container is-max-desktop">
+    <div class="compare">
+      <img src="static/images/teaser_full.jpg" width="1920" height="1200" alt="Shaded relief of the full reconstruction of the area: hills, a valley and fine detail such as ditches and field edges.">
+      <img class="over" src="static/images/teaser_shape.jpg" width="1920" height="1200" alt="Shaded relief of the shape fields of the same area: the same hills and valley as one smooth surface, without the fine detail.">
+      <span class="divider"></span>
+      <span class="lab left">Shape fields<br>first part of each file</span>
+      <span class="lab right">Full reconstruction<br>whole files</span>
+      <input type="range" min="0" max="100" value="33" step="0.1" aria-label="Position of the divider between the shape fields and the full reconstruction">
+    </div>
+    <p class="caption">
+      Thirty adjoining tiles at 2&nbsp;m per sample take 214&nbsp;KB as our files,
+      against 7.9&nbsp;MB as 32-bit elevations. The view shows part of the area.
+    </p>
+  </div>
+</section>
+
+<!-- =========================== Abstract =========================== -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="content has-text-justified">
+      <p id="abstract-text">
+        Gridded digital elevation models (DEMs) are distributed as tiles, which are
+        stored and transmitted as files and analyzed, for instance for slope and
+        critical points, on a surface smoothed to a coarser scale. Implicit neural
+        representations (INRs) represent a tile by a continuous surface with analytic
+        derivatives, and amortized INRs obtain this surface for a new tile
+        from a shared network, in a single forward pass or a few gradient steps,
+        instead of fitting a network to each tile. As
+        we show in this paper, however, the best amortized INRs are not consistently
+        more accurate than a raster codec once their latents are written into
+        entropy-coded files. Their files also lack a separately decodable part, so that
+        even an analysis at a coarse scale must read and decode the whole file and then
+        smooth the result. We propose an amortized two-level INR, in which a feed-forward
+        pass of a shared model converts a tile into a smoothed shape field with analytic derivatives and
+        a geometry field that restores the remaining detail, more than two orders of
+        magnitude faster than fitting a network to the tile to the same accuracy. Both
+        fields are entropy-coded into one file whose first part can be decoded
+        separately into the shape field. On a DEM dataset curated from 13 public
+        sources of various ground sampling distances, our files are more accurate than
+        those of the raster codecs SZ3 and LERC and of prior amortized INRs of the same
+        size, from 2.8 to 6.5&nbsp;KB per tile, with a peak signal-to-noise ratio
+        3.5&ndash;6.0&nbsp;dB above that of SZ3. A topological terrain analysis shows that the
+        shape field decoded from the first part alone recovers the significant critical
+        points of the smoothed tile with an F1 score of 0.96, and the shape fields of
+        adjoining tiles can be decoded jointly into one surface that is continuous
+        across tile boundaries.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== How it works =========================== -->
+<section class="section show" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">One file, two levels</h2>
+    <p class="lead">
+      A shared model converts each tile in one forward pass. Region tokens come first in the file
+      and decode into the shape field, a smoothed surface with analytic derivatives. Patch tokens
+      follow and restore the remaining detail.
+    </p>
+    <div class="strip">
+      <figure class="plain">
+        <img loading="lazy" src="static/images/how_tile.jpg" width="768" height="768" alt="Shaded relief of a mountainous terrain tile.">
+        <figcaption>Terrain tile<small>256 &times; 256 samples</small></figcaption>
+      </figure>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <figure class="first">
+        <img loading="lazy" src="static/images/how_shape.jpg" width="768" height="768" alt="The shape field of the tile: the same mountain as a smooth surface.">
+        <figcaption>Shape field<small>from the first part of the file</small></figcaption>
+      </figure>
+      <figure class="whole">
+        <img loading="lazy" src="static/images/how_full.jpg" width="768" height="768" alt="The full reconstruction of the tile, which looks like the tile itself.">
+        <figcaption>Full reconstruction<small>from the whole file</small></figcaption>
+      </figure>
+    </div>
+    <div class="filebar" role="img" aria-label="Layout of the file: the header and the region tokens come first, the patch tokens after.">
+      <div class="bar"><span></span><span></span></div>
+      <div class="legend">
+        <span class="s">Header and region tokens</span>
+        <span class="g">Patch tokens</span>
+      </div>
+    </div>
+    <div class="viewer">
+      <div class="toggle">
+        <button type="button" data-src="static/models/tile_shape.glb" aria-pressed="false">Shape field</button>
+        <button type="button" data-src="static/models/tile_full.glb" class="is-active" aria-pressed="true">Full reconstruction</button>
+      </div>
+      <model-viewer src="static/models/tile_full.glb" loading="lazy" camera-controls disable-zoom auto-rotate rotation-per-second="12deg"
+        camera-orbit="35deg 62deg 105%" field-of-view="30deg" exposure="1.05" shadow-intensity="0" interaction-prompt="none"
+        alt="Interactive 3D surface of the terrain tile"></model-viewer>
+    </div>
+    <p class="caption">No vertical exaggeration. Drag to rotate.</p>
+    <details class="diagram">
+      <summary>Method diagram from the paper</summary>
+      <a href="static/images/method_diagram.png" target="_blank" rel="noopener">
+        <img loading="lazy" src="static/images/method_diagram.png" width="3284" height="1560" alt="Diagram of the method. A shape encoder turns the tile into a four-by-four grid of region tokens, which a modulated SIREN decodes into the shape field. The shape field is subtracted from the tile, and a geometry encoder turns the residual into a sixteen-by-sixteen grid of patch tokens, which a second modulated SIREN decodes into the geometry field. Both token streams are written into one file.">
+      </a>
+    </details>
+  </div>
+</section>
+
+<!-- =========================== Main result =========================== -->
+<section class="section show" id="accuracy">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">More accurate at the same file size</h2>
+    <div class="stats">
+      <div class="stat"><b>+3.5&ndash;6.0&nbsp;dB</b><span>PSNR over SZ3 at equal file size</span></div>
+      <div class="stat"><b>36&ndash;104&times;</b><span>smaller than 32-bit elevations</span></div>
+      <div class="stat"><b>35&nbsp;ms</b><span>to convert a tile, over 100&times; faster than fitting a network to the same accuracy</span></div>
+    </div>
+    <div class="curve">
+      <picture>
+        <source media="(max-width: 600px)" srcset="static/images/size_error_narrow.svg">
+        <img loading="lazy" src="static/images/size_error.svg" width="760" height="460" alt="PSNR against file size per tile. Our curve rises from 43.5 dB at 2.5 KB to 50.8 dB at 7.3 KB and lies above the curves of SZ3 and of HUVR and HUVR+SIREN, which nearly coincide, over that whole range.">
+      </picture>
+    </div>
+    <p class="caption">
+      Test PSNR against file size, averaged over five ranges of ground sampling distance. Gray band: our range of file sizes.
+      LERC, TransINR and Functa fall below the plotted range.
+    </p>
+  </div>
+</section>
+
+<!-- =========================== Analysis =========================== -->
+<section class="section show" id="analysis">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Terrain analysis from the first part alone</h2>
+    <p class="lead">
+      The first part is 691 bytes per tile on average. Its shape field recovers the significant
+      peaks, pits and saddles of the smoothed tile with an F1 score of 0.96.
+    </p>
+    <div class="grid3">
+      <div class="head">Terrain tile</div>
+      <div class="head">Shape field and critical points</div>
+      <div class="head">Slope from its analytic gradient</div>
+      <div class="row">
+        <span class="cell" data-label="Terrain tile"><img loading="lazy" src="static/images/analysis_1_tile.jpg" width="768" height="768" alt="Shaded relief of a mountain tile."></span>
+        <span class="cell wide" data-label="Shape field and critical points"><img loading="lazy" src="static/images/analysis_1_shape.jpg" width="768" height="768" alt="Shape field of the mountain tile; each filled marker lies inside an open marker of the same kind."></span>
+        <span class="cell" data-label="Slope from its analytic gradient"><img loading="lazy" src="static/images/analysis_1_slope.jpg" width="768" height="768" alt="Slope map of the shape field of the mountain tile."></span>
+      </div>
+      <div class="row">
+        <span class="cell" data-label="Terrain tile"><img loading="lazy" src="static/images/analysis_0_tile.jpg" width="768" height="768" alt="Shaded relief of a lowland tile."></span>
+        <span class="cell wide" data-label="Shape field and critical points"><img loading="lazy" src="static/images/analysis_0_shape.jpg" width="768" height="768" alt="Shape field of the lowland tile; each filled marker lies inside an open marker of the same kind."></span>
+        <span class="cell" data-label="Slope from its analytic gradient"><img loading="lazy" src="static/images/analysis_0_slope.jpg" width="768" height="768" alt="Slope map of the shape field of the lowland tile."></span>
+      </div>
+    </div>
+    <p class="caption">
+      Open markers: critical points of the smoothed tile. Filled markers: those of the shape field.
+      Triangles are peaks, crosses are saddles.
+    </p>
+  </div>
+</section>
+
+<!-- =========================== Seams =========================== -->
+<section class="section show" id="seams">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Adjoining tiles decode into one continuous surface</h2>
+    <p class="lead">
+      Decoded independently, the shape fields break along tile boundaries. Decoded jointly, they
+      form one continuous surface.
+    </p>
+    <div class="compare">
+      <img loading="lazy" src="static/images/seams_joint.jpg" width="1920" height="768" alt="Slope map of the jointly decoded shape fields: continuous across the tile boundaries.">
+      <img loading="lazy" class="over" src="static/images/seams_independent.jpg" width="1920" height="768" alt="Slope map of the independently decoded shape fields: straight lines run along the tile boundaries.">
+      <span class="divider"></span>
+      <span class="lab left">Decoded independently</span>
+      <span class="lab right">Decoded jointly</span>
+      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Position of the divider between independent and joint decoding">
+    </div>
+    <p class="caption">Slope of the shape fields over the area at the top of the page.</p>
+  </div>
+</section>
+
+<!-- =========================== BibTeX =========================== -->
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">BibTeX</h2>
+    <pre><code>@misc{feng2026twolevel,
+  title  = {Amortized Two-Level Implicit Neural Representations for Terrain Storage and Analysis},
+  author = {Feng, Haoan and Xu, Xin and De Floriani, Leila},
+  year   = {2026}
+}</code></pre>
+    <p class="credits">
+      Data. Top of the page, &ldquo;Adjoining tiles&rdquo; and the lower row of &ldquo;Terrain analysis&rdquo;:
+      contains data from the National Land Survey of Finland Elevation model 2&nbsp;m 11/2026
+      (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the data were cropped to the area shown.
+      &ldquo;One file, two levels&rdquo;: USGS 3DEP, courtesy of the U.S. Geological Survey.
+      Upper row of &ldquo;Terrain analysis&rdquo;: FABDEM v1.2, University of Bristol
+      (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).
+    </p>
+  </div>
+</section>
+
+<!-- =========================== Footer =========================== -->
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p>
+      This page is adapted from the
+      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template,
+      released under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> license.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
