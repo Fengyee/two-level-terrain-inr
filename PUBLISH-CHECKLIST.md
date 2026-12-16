@@ -2,39 +2,14 @@
 
 Published 2026-12-12 at https://fengyee.github.io/two-level-terrain-inr/
 (repository `Fengyee/two-level-terrain-inr`, Pages from `main`). Sections 2 to 4
-are done; the live page and every asset were checked. What remains is section 1:
-the arXiv button and BibTeX fields once the id is announced, then the venue and
-DOI once the paper is accepted.
+are done. The project page and README link to [arXiv:2612.20351](https://arxiv.org/abs/2612.20351)
+and include the preprint metadata in BibTeX. The project abstract matches arXiv v1.
 
 ## 1. Links to fill in
 
-No arXiv, DOI or Code button is on the page, because none would have a target.
-Each is added at the marker
-`<!-- PUBLISH: arXiv / DOI / Code buttons go here; see PUBLISH-CHECKLIST.md -->`
-in the hero of `index.html` (above the one-sentence summary).
-
-### arXiv (once the id exists)
-
-1. `index.html`, at the marker, insert (replace `XXXX.XXXXX`):
-
-   ```html
-   <div class="publication-links">
-     <span class="link-block">
-       <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" class="external-link button is-normal is-rounded is-dark">
-         <span>arXiv</span>
-       </a>
-     </span>
-   </div>
-   ```
-
-2. `index.html`, BibTeX block, and `README.md`, Citation block: add
-   `eprint = {XXXX.XXXXX}`, `archivePrefix = {arXiv}` and
-   `primaryClass = {...}` (the primary class chosen at upload).
-3. `README.md`: add `· [**Paper (arXiv)**](https://arxiv.org/abs/XXXX.XXXXX)`
-   after the project-page link.
-4. Compare the abstract shown on arXiv with the Abstract block of the page. The
-   page quotes `paper/sec/abstract.tex` as of 2026-12-12 verbatim; if the
-   submitted abstract changed, update the page.
+Add the DOI and code links when available at the marker
+`<!-- PUBLISH: DOI / Code buttons go here; see PUBLISH-CHECKLIST.md -->`
+inside the existing publication links in `index.html`.
 
 ### DOI and venue (once the paper is accepted)
 

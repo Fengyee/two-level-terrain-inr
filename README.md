@@ -2,9 +2,9 @@
 
 **Haoan Feng, Xin Xu, Leila De Floriani**, University of Maryland, College Park
 
-Under review at ACM Transactions on Spatial Algorithms and Systems (TSAS). Will be available on arXiv soon.
+Under review at ACM Transactions on Spatial Algorithms and Systems (TSAS).
 
-[**Project page**](https://fengyee.github.io/two-level-terrain-inr/)
+[**Project page**](https://fengyee.github.io/two-level-terrain-inr/) · [**Paper (arXiv)**](https://arxiv.org/abs/2612.20351)
 
 The MIT license of this repository covers the site code only; the figures
 have their own terms, see [License](#license).
@@ -25,7 +25,11 @@ This work extends our earlier study,
 @misc{feng2026twolevel,
   title  = {Amortized Two-Level Implicit Neural Representations for Terrain Storage and Analysis},
   author = {Feng, Haoan and Xu, Xin and De Floriani, Leila},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.20351},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.20351}
 }
 ```
 
